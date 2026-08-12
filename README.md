@@ -26,19 +26,39 @@ Clipboard history for macOS that lives in your menu bar. Click the paperclip —
 
 ## Install / Установка
 
-Needs Xcode Command Line Tools (`xcode-select --install`).
+**One command / одной командой** — paste into Terminal:
 
-```bash
-git clone https://github.com/sdwlfiesdnsen-creator/ClipVault.git
-cd ClipVault
-bash build.sh
-cp -R ClipVault.app /Applications/
-open /Applications/ClipVault.app
+```
+curl -fsSL https://raw.githubusercontent.com/sdwlfiesdnsen-creator/ClipVault/main/install.sh | bash
 ```
 
-A paperclip appears in the menu bar. / В меню-баре появится скрепка.
+That's it — the paperclip appears in the menu bar. Press ⌘⇧V anywhere.
 
-### Downloaded a zip instead of building? / Скачал готовый zip?
+<details>
+<summary>Manual install / вручную</summary>
+
+1. Download [the latest release](https://github.com/sdwlfiesdnsen-creator/ClipVault/releases/latest/download/ClipVault.zip), unzip
+2. Drag ClipVault.app to Applications
+3. Run once in Terminal (the app is not notarized):
+   `xattr -cr /Applications/ClipVault.app`
+4. Open ClipVault from Applications
+
+</details>
+
+<details>
+<summary>Build from source / собрать из кода</summary>
+
+```
+git clone https://github.com/sdwlfiesdnsen-creator/ClipVault.git
+cd ClipVault && bash build.sh
+cp -R ClipVault.app /Applications/ && open /Applications/ClipVault.app
+```
+
+Requires Xcode Command Line Tools (`xcode-select --install`).
+
+</details>
+
+## Downloaded a zip instead of building? / Скачал готовый zip?
 
 macOS will complain the app is "damaged" because it isn't notarized. Fix:
 
